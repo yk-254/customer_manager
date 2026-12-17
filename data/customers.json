@@ -1,0 +1,16 @@
+[
+    {
+        "customer_id": 1,
+        "name": "Ali Reza",
+        "phone": "09123456780",
+        "email": "ali@gmail.com",
+        "age": 25
+    },
+    {
+        "customer_id": 3,
+        "name": "Rezsdfa",
+        "phone": "091353456789",
+        "email": "re55za@gmail.com",
+        "age": 26
+    }
+]
