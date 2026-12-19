@@ -1,6 +1,6 @@
 from models import Customer
 from services import CustomerService
-from storage import save_customers
+from storage import save_customers, load_customers
 if __name__ == "__main__":
    customer1 = Customer(
     1,
@@ -51,6 +51,11 @@ if __name__ == "__main__":
        print("Customer not found.")
 
 #    print(customer_list.customers)
-   save_customers(customer_list.customers)
+   save_customers(customer_list.customers, 'data/customers.json')
+   loaded_customers = load_customers('data/customers.json')
+   list_of_customers=[Customer(**customer) for customer in loaded_customers]
+   
+   for customer in list_of_customers:
+       customer.display_info()
 
     
