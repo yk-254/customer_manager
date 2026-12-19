@@ -2,7 +2,13 @@ class CustomerService:
     def __init__(self):
        self.customers = []
     def add_customer(self,customer):
-       self.customers.append(customer)
+       if not self.exists_customer(customer.customer_id):
+           self.customers.append(customer)
+       else:
+           print(f"Customer with ID {customer.customer_id} already exists.")
+
+    def exists_customer(self, customer_id):
+       return self.find_customer(customer_id) is not None
 
     def show_customers(self):
        for customer in self.customers:
