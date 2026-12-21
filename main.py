@@ -8,10 +8,55 @@ if __name__ == "__main__":
    for customer in list_of_customers:
        customer_list.add_customer(customer)
    customer_list.show_customers()
-   name=input("Enter customer name: ")
-   phone=input("Enter customer phone: ")
-   email=input("Enter customer email: ")
-   age=int(input("Enter customer age: "))
+   while True:
+        name=input("Enter customer name: ")
+        if not name or name.isspace():
+            print("Name cannot be empty")
+            continue
+        break
+   while True:
+        phone=input("Enter customer phone: ")
+        if not phone or phone.isspace():
+           print("Phone cannot be empty")
+           continue
+        elif not phone.isdigit():
+            print("Phone number must contain only digits")
+            continue
+        elif len(phone)!=11:
+           print("Phone number must be 11 digits")
+           continue
+        break
+       
+   while True:
+       email=input("Enter customer email: ")
+       if not email or email.isspace():
+           print("Email cannot be empty")
+           continue
+       elif "@" not in email:
+           print("Email must contain '@'")
+           continue
+       elif "." not in email.split('@',1)[1]:
+           print("Email must contain '.' after '@'")
+           continue
+       
+       elif not email.split('@',1)[0] or email.split('@',1)[0].isspace():
+           print("Email cannot start with empty local part")
+           continue
+       elif not email.split('@',1)[1] or email.split('@',1)[1].isspace():
+           print("Email cannot have empty domain part")
+           continue
+       
+       break
+   while True:
+        try:
+            age=int(input("Enter customer age: "))
+            if (0<age<=120):
+                break
+            else:
+                print("wrong age")
+        except ValueError:
+            print("enter correct age")
+
    new_customer = Customer(
        customer_id=len(customer_list.customers)+1,
        name=name,
