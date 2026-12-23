@@ -14,7 +14,7 @@ def get_valid_customer_id():
        return customer_id
 def get_valid_name():
        while True:
-           name=input("Enter customer name: ")
+           name=input("Enter customer name: ").strip()
            if not name or name.isspace():
                print("Name cannot be empty")
                continue
@@ -22,7 +22,7 @@ def get_valid_name():
        return name
 def get_valid_phone():
        while True:
-           phone=input("Enter customer phone: ")
+           phone=input("Enter customer phone: ").strip()
            if not phone or phone.isspace():
                print("Phone cannot be empty")
                continue
@@ -37,13 +37,15 @@ def get_valid_phone():
    
 def get_valid_email():
        while True:
-           email=input("Enter customer email: ")
+           email=input("Enter customer email: ").strip()
            
            if not email or email.isspace():
                print("Email cannot be empty")
                continue
            
-           
+           elif " " in email:
+               print("Email cannot contain spaces")
+               continue
            elif email.count('@') != 1:
                print("Email must contain exactly one '@'")
                continue
