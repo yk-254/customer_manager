@@ -9,10 +9,17 @@ class CustomerService:
 
     def exists_customer(self, customer_id):
        return self.find_customer(customer_id) is not None
-
+    def max_id(self):
+       if not self.customers:
+           return 0
+       return max(customer.customer_id for customer in self.customers)
     def show_customers(self):
-       for customer in self.customers:
-           customer.display_info()
+       if not self.customers:
+           print("No customers found.")
+
+       else:
+           for customer in self.customers:
+            customer.display_info()
     
     def find_customer(self, customer_id):
        for customer in self.customers:
@@ -20,17 +27,14 @@ class CustomerService:
             return customer
        return None
 
-    def update_customer(self,customer_id,name,phone):
-       customer=self.find_customer(customer_id)
-       if(customer!=None):
+    def update_customer(self,customer,name,phone,email,age):
         customer.name=name
         customer.phone=phone
+        customer.email=email
+        customer.age=age
         return True
-       return False
+       
 
-    def delete_customer(self,customer_id):
-        customer=self.find_customer(customer_id)
-        if(customer!=None):
-            self.customers.remove(customer)
-            return True
-        return False
+    def delete_customer(self,customer):
+        self.customers.remove(customer)
+        return True
